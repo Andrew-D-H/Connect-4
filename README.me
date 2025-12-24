@@ -1,0 +1,44 @@
+This is a simple Connect Four game to play in the terminal. 
+You can play versus the computer, or make two computer players play each other to see who wins. No fancy graphics, just text!
+
+Requirements
+- Python (pretty much any recent version, like Python 3.7 or newer)
+
+How To Play
+
+1. Open your terminal and go to the folder that has the files.
+2. Use these commands depending on what you want:
+
+To play Human vs AI:
+
+python main.py --mode human-ai --ai2 MinimaxAgent --seconds 2.0 --first 1
+
+- You’re Player 1 by default.
+- To let the computer go first: `--first 2`
+- Change `--ai2 RandomAgent` or `--ai2 Greedy1PlyAgent` for easier or different AIs.
+
+To play AI vs AI:
+
+python main.py --mode ai-ai --ai1 MinimaxAgent --ai2 RandomAgent --seconds 2.0 --first 1
+
+- `--ai1` and `--ai2` pick which computer agent plays for each player.
+
+To play Human vs Human:
+
+python main.py --mode human-human --first 1
+
+- Both players enter their moves.
+
+Flags
+
+`--mode`: Choose the game mode (human-ai, ai-ai, or human-human)
+`--ai1`, `--ai2`: Pick agent for Player 1 or 2 (`RandomAgent`, `MinimaxAgent`, `Greedy1PlyAgent`)
+`--seconds`: How many seconds each AI gets to think (default is 2.0)
+`--first`: Who goes first (1 or 2)
+
+AI Agents
+
+-RandomAgent: Picks moves at random.
+-MinimaxAgent: Thinks ahead.
+-Greedy1PlyAgent: Plays the move in the now
+
